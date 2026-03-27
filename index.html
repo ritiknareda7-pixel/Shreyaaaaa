@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm Sorry Shreya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth; /* This makes the automatic scrolling smooth */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Background is fixed so it doesn't break when scrolling down */
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffdde1, #fcb69f);
+            background-size: 400% 400%;
+            background-attachment: fixed; 
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Full screen sections */
+        .page-section {
+            min-height: 100vh;
+            width: 100%;
+            display: none; /* Hidden until unlocked */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* The first page is visible by default */
+        #page-1 {
+            display: flex; 
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            max-width: 90%;
+            width: 450px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d63031;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #2d3436;
+            font-size: 1.05em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .row-buttons {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            color: white;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        #no-btn {
+            background: linear-gradient(135deg, #ff7675, #d63031);
+            color: white;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .gift-btn {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+            margin: 5px;
+        }
+
+        .highlight {
+            color: #d63031;
+            font-weight: 600;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            margin-top: 20px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5em;
+            color: #e84393;
+        }
+
+        /* Scroll arrow animation */
+        .scroll-indicator {
+            margin-top: 20px;
+            font-size: 2em;
+            color: #d63031;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(10px); }
+            60% { transform: translateY(5px); }
+        }
+
+        /* Shreya Rain Classes - Updated for Smoothness */
+        #shreya-rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Doesn't block clicks */
+            z-index: 100; /* Stays on very top */
+            overflow: hidden;
+        }
+
+        .shreya-rain-item {
+            position: absolute;
+            /* Start them off-screen using top 0 and initial translateY */
+            top: 0; 
+            
+            /* Hint to the browser to use hardware acceleration for this element */
+            will-change: transform; 
+            
+            animation-name: shreyaFallSmooth;
+            animation-timing-function: linear; /* Constant speed */
+            animation-iteration-count: 1; 
+            animation-fill-mode: forwards; /* Remain at bottom */
+        }
+
+        /* Keyframes for falling - Updated to use transform for buttery smoothness */
+        @keyframes shreyaFallSmooth {
+            0% {
+                /* Start slightly above screen and apply initial random rotation */
+                transform: translateY(-10vh) rotate(var(--start-rotation));
+            }
+            100% {
+                /* End well past bottom and finish random rotation */
+                transform: translateY(110vh) rotate(var(--end-rotation));
+            }
+        }
+
+        /* Specific strawberry-text effect for 'shreya' */
+        .strawberry-shreya-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.5em; 
+            color: #d63031; /* Dark red base */
+            display: inline-block; /* Required for rotation to work cleanly on the span */
+            
+            /* Text effects to mimic strawberry writing */
+            text-shadow: 
+                1px 1px 0px #fff,  /* white 'seeds' or outlines */
+                2px 2px 5px rgba(253,121,168,0.5); /* bright pink shadow for berry depth */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-section" id="page-1">
+        <div class="container">
+            <h1>I'm Sorry, Shreya 🥺</h1>
+            <p>I completely misread your text and reacted gusse m 🥺🥺🥺🥺. It was my fault for jumping to conclusions. I hate that I made you sad and frustrated, and I really want to make it right. <br><br>Can you find it in your heart to forgive me?</p>
+            
+            <div class="buttons-container" id="apology-buttons">
+                <button id="yes-btn" onclick="unlockPage2()">Yes, I forgive you</button>
+                <button id="no-btn" onclick="handleNoClick()">No, I'm still mad</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="page-2">
+        <div class="container">
+            <span class="highlight">Thank you! ❤️</span>
+            <p>I promise to read your texts twice before replying next time. To make it up to you, please pick your apology gift:</p>
+            <div class="row-buttons">
+                <button class="gift-btn" onclick="unlockPage3('a Strawberry Shake 🍓🥤')">Strawberry Shake 🍓</button>
+                <button class="gift-btn" onclick="unlockPage3('a Rose 🌹')">A Rose 🌹</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-section" id="page-3">
+        <div class="container" id="final-container">
+            </div>
+    </div>
+
+    <script>
+        // Function to create the Shreya Rain
+        function triggerShreyaRain() {
+            let rainContainer = document.getElementById('shreya-rain-container');
+            if (!rainContainer) {
+                rainContainer = document.createElement('div');
+                rainContainer.id = 'shreya-rain-container';
+                document.body.appendChild(rainContainer);
+            } else {
+                rainContainer.innerHTML = '';
+            }
+
+            // Configuration
+            const numItems = 60; // Total names that fall
+            const totalDuration = 7; // How long the rain lasts (seconds)
+
+            for (let i = 0; i < numItems; i++) {
+                const item = document.createElement('div');
+                item.className = 'shreya-rain-item';
+                
+                const textSpan = document.createElement('span');
+                textSpan.className = 'strawberry-shreya-text';
+                textSpan.innerText = 'shreya';
+                
+                item.appendChild(textSpan);
+
+                // Randomize horizontal position (0-100vw)
+                const randomX = Math.random() * 100; 
+                // Randomize delay before starting to fall (0-7s)
+                const randomDelay = Math.random() * totalDuration; 
+                // Randomize fall speed (2.5s to 5.5s)
+                const randomSpeed = (Math.random() * 3) + 2.5; 
+                
+                // --- NEW for Smooth Rotation ---
+                // Calculate random rotation start and end values
+                const randomStartRotation = Math.random() * 360; // Initial angle
+                // Add between 90 and 450 degrees of spin during the fall
+                const randomSpin = (Math.random() * 360) + 90; 
+                const randomEndRotation = randomStartRotation + randomSpin;
+
+                // Set properties that change per item (Position and Timing)
+                item.style.left = `${randomX}vw`;
+                item.style.animationDelay = `${randomDelay}s`;
+                item.style.animationDuration = `${randomSpeed}s`;
+                
+                // --- NEW: Set CSS Variables for Smooth Transform Animation ---
+                // Pass the random rotations to the CSS animation keyframe
+                item.style.setProperty('--start-rotation', `${randomStartRotation}deg`);
+                item.style.setProperty('--end-rotation', `${randomEndRotation}deg`);
+
+                rainContainer.appendChild(item);
+            }
+        }
+
+        // No Button Logic
+        const noPhrases = [
+            "Are you sure? 😢",
+            "Please forgive me!",
+            "Don't do this to me 😭",
+            "I'm really sorry!",
+            "I'll buy you whatever you want!",
+            "Okay, I'm begging now 🙏",
+            "Just click Yes! Please!"
+        ];
+        
+        let noClickCount = 0;
+
+        function handleNoClick() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+
+            noBtn.innerText = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
+            noClickCount++;
+
+            const currentFontSize = window.getComputedStyle(yesBtn).getPropertyValue('font-size');
+            const newSize = parseFloat(currentFontSize) * 1.3; 
+            yesBtn.style.fontSize = `${newSize}px`;
+            yesBtn.style.padding = '20px';
+        }
+
+        // Scroll to Page 2
+        function unlockPage2() {
+            const page2 = document.getElementById('page-2');
+            const buttons = document.getElementById('apology-buttons');
+            
+            // Trigger the newly smooth Shreya rain animation
+            triggerShreyaRain();
+
+            buttons.innerHTML = '<div class="scroll-indicator">👇 Scroll Down 👇</div>';
+            
+            page2.style.display = 'flex';
+            setTimeout(() => {
+                page2.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Scroll to Page 3
+        function unlockPage3(gift) {
+            const page3 = document.getElementById('page-3');
+            const finalContainer = document.getElementById('final-container');
+            
+            finalContainer.innerHTML = `
+                <span class="highlight">Yay! Perfect choice. 🥰</span> 
+                <p>I owe you ${gift}! See you soon.</p>
+                <div class="signature">- Ritik</div>
+            `;
+            
+            page3.style.display = 'flex';
+            setTimeout(() => {
+                page3.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
